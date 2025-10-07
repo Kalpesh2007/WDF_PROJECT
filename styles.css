@@ -1,0 +1,274 @@
+/* ===========================================
+   StudentHub Unified StyleSheet (Final)
+   Works with: index.html, login, register,
+   dashboard.php, events.php, admin.php, etc.
+   Author: Kalpesh | CHARUSAT | 2025
+   =========================================== */
+
+/* ---------- Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Variables ---------- */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --secondary: #3b82f6;
+  --light-bg: #f5f7fb;
+  --white: #ffffff;
+  --text-dark: #111827;
+  --text-light: #6b7280;
+  --radius: 10px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --maxw: 1000px;
+}
+
+/* ---------- Base Styles ---------- */
+body {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background: var(--light-bg);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+}
+
+/* ---------- Links ---------- */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: 0.3s;
+}
+a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* ---------- Header & Navbar ---------- */
+header, .site-header {
+  background: var(--white);
+  box-shadow: var(--shadow);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-header h1 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 1.6rem;
+}
+
+nav {
+  margin-top: 0.5rem;
+}
+
+nav a {
+  display: inline-block;
+  margin-right: 1rem;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius);
+}
+
+nav a:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+/* ---------- Container ---------- */
+.container {
+  flex: 1;
+  max-width: var(--maxw);
+  background: var(--white);
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Headings ---------- */
+h2, h3 {
+  color: var(--primary-dark);
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- Buttons ---------- */
+button,
+.btn {
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+button:hover,
+.btn:hover {
+  background: var(--primary-dark);
+}
+
+/* ---------- Forms ---------- */
+form {
+  margin-top: 1.5rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+textarea,
+select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  transition: 0.3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* ---------- Cards (Dashboard / Events) ---------- */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+  margin-bottom: 0.4rem;
+  color: var(--primary-dark);
+}
+
+.card p {
+  color: var(--text-light);
+}
+
+/* ---------- Dashboard Layout ---------- */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Admin Table ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+th, td {
+  border: 1px solid #e2e8f0;
+  padding: 0.8rem;
+  text-align: left;
+}
+
+th {
+  background: #f1f5f9;
+  color: var(--primary-dark);
+}
+
+tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+/* ---------- FAQ Section ---------- */
+details {
+  background: #f9fafb;
+  border-radius: var(--radius);
+  border: 1px solid #e5e7eb;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+details[open] {
+  background: #e0e7ff;
+}
+
+summary {
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+details p {
+  margin-top: 0.5rem;
+  color: var(--text-dark);
+}
+
+/* ---------- Profile Section ---------- */
+.profile-card {
+  text-align: left;
+  line-height: 1.8;
+}
+
+.profile-card strong {
+  color: var(--primary-dark);
+}
+
+/* ---------- Contact Page ---------- */
+.contact-info {
+  margin-top: 1rem;
+  color: var(--text-light);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  background: var(--white);
+  padding: 1rem;
+  border-top: 1px solid #e5e7eb;
+  color: var(--text-light);
+  margin-top: auto;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  nav a {
+    margin: 0.3rem 0.5rem;
+  }
+
+  .container {
+    margin: 1rem;
+    padding: 1.2rem;
+  }
+
+  button, .btn {
+    width: 100%;
+  }
+}
